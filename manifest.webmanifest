@@ -1,0 +1,22 @@
+{
+  "name": "Mağaza",
+  "short_name": "Mağaza",
+  "description": "Mağaza",
+  "id": "./",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf6f3",
+  "theme_color": "#7a2350",
+  "lang": "tr",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Yönetim Paneli", "short_name": "Panel", "url": "./admin", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Siparişlerim", "short_name": "Siparişler", "url": "./siparislerim", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}

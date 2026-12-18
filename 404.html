@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Site kök adreste (kullanici.github.io) ya da alt adreste (kullanici.github.io/depo-adi/) açılabilir.
+      // Alt adres, adresteki ilk bölümden bulunur; böylece dosya yolları her iki durumda da doğru olur.
+      (function () {
+        var b = "/";
+        try {
+          if (/\.github\.io$/i.test(location.hostname)) {
+            var seg = location.pathname.split("/")[1] || "";
+            var known = { urun: 1, siparislerim: 1, hesabim: 1, yasal: 1, bayi: 1, plasiyer: 1, admin: 1, "index.html": 1, "404.html": 1 };
+            if (seg && !known[seg]) b = "/" + seg + "/";
+          }
+        } catch (e) { /* kök adres */ }
+        document.write('<base href="' + b + '">');
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#7a2350" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mağaza" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Mağaza</title>
+    <meta name="description" content="Mağaza" />
+    <script>
+      (function () {
+        var shown = false;
+        function show(msg) {
+          if (shown) return; shown = true;
+          function put() {
+            var d = document.createElement("div");
+            d.id = "boot-error";
+            d.style.cssText = "position:fixed;inset:0;z-index:99999;background:#fff;color:#111;font:14px/1.5 system-ui,sans-serif;padding:24px;overflow:auto";
+            d.innerHTML = '<h2 style="margin:0 0 8px;font-size:18px">Sayfa açılamadı</h2><p style="margin:0 0 12px;color:#444">Bu ekranın görüntüsünü göndererek destek alabilirsiniz.</p><pre style="white-space:pre-wrap;word-break:break-word;background:#f4f4f5;padding:12px;border-radius:8px;font-size:12px"></pre>';
+            d.querySelector("pre").textContent = msg;
+            document.body.appendChild(d);
+          }
+          if (document.body) put(); else document.addEventListener("DOMContentLoaded", put);
+        }
+        function rootEmpty() { var r = document.getElementById("root"); return !r || !r.childNodes.length; }
+        window.addEventListener("error", function (e) {
+          var t = e.target;
+          if (t && t !== window && (t.src || t.href)) {
+            // Yalnızca sayfanın kendi betik/stil dosyaları yüklenemezse ve sayfa hâlâ boşsa göster (bozuk bir ürün resmi sayfayı kapatmasın)
+            var core = t.tagName === "SCRIPT" || (t.tagName === "LINK" && /stylesheet|modulepreload/.test(t.rel || ""));
+            if (core && rootEmpty()) show("Dosya yüklenemedi: " + (t.src || t.href));
+            return;
+          }
+          if (rootEmpty()) show((e.message || "Hata") + " (" + (e.filename || "") + ":" + (e.lineno || "") + ")");
+        }, true);
+        window.addEventListener("unhandledrejection", function (e) {
+          if (rootEmpty()) show("Hata: " + ((e.reason && e.reason.message) || e.reason));
+        });
+        setTimeout(function () { if (rootEmpty()) show("Sayfa açılmadı. Adres: " + location.href); }, 10000);
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-B2_VcnXg.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DsvNYcgf.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
